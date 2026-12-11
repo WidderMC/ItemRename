@@ -1,9 +1,9 @@
 package widder.itemrename;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -20,13 +20,13 @@ public class Rename {
     public static void RegisterCommand() {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
             dispatcher.register(Commands.literal("rename")
-                    .then(Commands.argument("text", StringArgumentType.greedyString())
+                    .then(Commands.argument("text", StringArgument.greedyString())
                             .executes(context -> {
-                                return rename(context.getSource(), StringArgumentType.getString(context, "text"), false);
+                                return rename(context.getSource(), StringArgument.getString(context, "text"), false);
                             }))
                     .then(Commands.literal("add")
-                            .then(Commands.argument("text", StringArgumentType.greedyString())
-                                    .executes(context -> rename(context.getSource(), StringArgumentType.getString(context,"text"), true)))));
+                            .then(Commands.argument("text", StringArgument.greedyString())
+                                    .executes(context -> rename(context.getSource(), StringArgument.getString(context,"text"), true)))));
         });
     }
 
