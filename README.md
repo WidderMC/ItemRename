@@ -2,7 +2,7 @@
 # ItemRename
 ### A simple Mod that lets you Rename Items
 
-Downlode the mod [here](https://modrinth.com/project/widderitemrename)
+Download the mod [here](https://modrinth.com/project/widderitemrename)
 
 To Rename a Item:
 
